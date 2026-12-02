@@ -1,0 +1,135 @@
+/* Hero — styles for Hero.jsx */
+
+.hero { position: relative; background: var(--green-900); color: #fff; overflow: hidden; padding: 56px 0 88px; }
+
+.hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(640px 480px at 78% 45%, rgba(198,214,46,.16), transparent 70%),
+    radial-gradient(520px 420px at 0% 100%, rgba(36,80,63,.9), transparent 70%);
+}
+
+.hero-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 15%, transparent 70%); mask-image: radial-gradient(ellipse at 70% 40%, #000 15%, transparent 70%);
+}
+
+.hero-grid { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; min-height: 560px; }
+
+.hero-texts { display: grid; }
+
+.hero-text { grid-area: 1 / 1; align-self: center; opacity: 0; visibility: hidden; transition: opacity .5s var(--ease), visibility .5s; }
+
+.hero-text.active { opacity: 1; visibility: visible; }
+
+.hero-title { font-size: clamp(42px, 5.8vw, 76px); font-weight: 700; line-height: 1.02; letter-spacing: -.04em; color: #fff; }
+
+.hero-text .hl { display: block; color: var(--lime); }
+
+.hero-text p { font-size: 20px; color: rgba(255,255,255,.72); margin: 22px 0 38px; max-width: 460px; }
+
+.hero-cta { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+
+.hero-price { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; color: rgba(255,255,255,.85); }
+
+.hero-price::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(198,214,46,.2); }
+
+.hero-text.active > * { animation: heroIn .8s var(--ease) both; }
+
+.hero-text.active > :nth-child(2) { animation-delay: .08s; }
+
+.hero-text.active > :nth-child(3) { animation-delay: .16s; }
+
+@keyframes heroIn { from { opacity: 0; transform: translateY(28px); filter: blur(6px); } }
+
+.hero-controls { display: flex; align-items: center; gap: 12px; margin-top: 56px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.1); max-width: 540px; }
+
+.hero-arrow {
+  width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: #fff; flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,.2); transition: background .2s, color .2s, border-color .2s, transform .2s var(--ease);
+}
+
+.hero-arrow:hover { background: var(--lime); color: var(--green-900); border-color: var(--lime); transform: scale(1.06); }
+
+.hero-count { font-family: var(--font-head); font-size: 15px; color: rgba(255,255,255,.5); margin: 0 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.hero-count b { color: #fff; font-size: 20px; font-weight: 600; }
+
+.hero-dots { flex: 1; display: flex; gap: 5px; }
+
+.hero-dots span { flex: 1; height: 4px; border-radius: 999px; background: rgba(255,255,255,.15); position: relative; overflow: hidden; padding: 0; }
+
+.hero-dots span i { position: absolute; inset: 0; background: var(--lime); transform: scaleX(0); transform-origin: left; }
+
+.hero-dots span.done i { transform: scaleX(1); opacity: .45; }
+
+.hero-dots span.active i { animation: dotFill var(--dur) linear forwards; }
+
+.hero.is-paused .hero-dots span.active i { animation-play-state: paused; }
+
+.hero-right { position: relative; height: 560px; display: grid; place-items: center; }
+
+.hero-arch {
+  position: relative; z-index: 2; width: min(440px, 100%); height: 540px; overflow: hidden;
+  border-radius: 240px 240px 32px 32px; background: linear-gradient(180deg, #eef3f8, #d9e3ee);
+  box-shadow: 0 40px 90px rgba(0,0,0,.45), 0 0 0 10px rgba(255,255,255,.04);
+}
+
+.hero-media { position: absolute; inset: 0; opacity: 0; transition: opacity .9s var(--ease); }
+
+.hero-media.active { opacity: 1; }
+
+.hero-media picture { display: contents; }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transform: scale(1.12); transition: transform 6s ease-out; }
+
+.hero-media.active img { transform: scale(1); }
+
+.deco { position: absolute; pointer-events: none; }
+
+.deco-blob { z-index: 1; width: 380px; height: 380px; border-radius: 50%; background: var(--lime); right: -40px; bottom: -10px; filter: blur(2px); opacity: .9; }
+
+.deco-ring { z-index: 0; width: 560px; height: 560px; border-radius: 50%; border: 1px dashed rgba(198,214,46,.35); animation: spin 60s linear infinite; }
+
+.deco-dots {
+  z-index: 3; width: 120px; height: 120px; left: 0; top: 40px;
+  background-image: radial-gradient(rgba(198,214,46,.7) 2px, transparent 2.5px); background-size: 16px 16px;
+}
+
+.deco-spark {
+  z-index: 3; left: 4%; bottom: 70px; width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center;
+  background: #fff; color: var(--green-900); box-shadow: var(--shadow-lg); animation: floatY 5s ease-in-out infinite; rotate: -8deg;
+}
+
+@media (max-width: 1080px) {
+  .hero-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .hero-arch { height: 480px; }
+  .hero-right { height: 500px; }
+  .deco-ring { width: 480px; height: 480px; }
+  .deco-blob { width: 300px; height: 300px; right: -60px; }
+}
+
+@media (max-width: 760px) {
+  .hero { padding: 36px 0 56px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 24px; min-height: 0; }
+  .hero-left { display: contents; }
+  .hero-texts { order: 1; text-align: center; }
+  .hero-right { order: 2; height: 400px; }
+  .hero-controls { order: 3; margin-top: 8px; max-width: none; border-top: none; padding-top: 0; }
+  .hero-title { font-size: 40px; }
+  .hero-text p { font-size: 17px; margin: 14px auto 26px; }
+  .hero-cta { justify-content: center; gap: 14px; }
+  .hero-arch { width: 280px; height: 370px; border-radius: 160px 160px 24px 24px; }
+      .deco-ring { width: 360px; height: 360px; }
+  .deco-blob { width: 220px; height: 220px; right: 0; bottom: 0; }
+  .deco-dots { width: 80px; height: 80px; top: 10px; }
+  .deco-spark { width: 56px; height: 56px; left: 2%; bottom: 40px; }
+  .hero-arrow { width: 40px; height: 40px; }
+  .hero-count { margin: 0 4px; }
+}
+
+@media (max-width: 380px) {
+  .hero-title { font-size: 34px; }
+  .hero-dots { gap: 3px; }
+}

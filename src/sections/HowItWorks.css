@@ -1,0 +1,163 @@
+/* HowItWorks — styles for HowItWorks.jsx */
+
+.how { background: var(--surface); position: relative; overflow: hidden; }
+
+.how::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(18,43,39,.07) 1px, transparent 1.5px); background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 25%, #000 10%, transparent 60%); mask-image: radial-gradient(ellipse at 50% 25%, #000 10%, transparent 60%);
+}
+
+.how .container { position: relative; }
+
+.how-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 64px; align-items: center; max-width: 1040px; margin: 0 auto; }
+
+.steps { display: grid; gap: 16px; }
+
+.step {
+  position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 18px;
+  background: var(--bg); border: 1px solid var(--line); font-family: var(--font-head); font-size: 16px; font-weight: 500; cursor: default;
+  transition: background .35s var(--ease), color .35s, border-color .35s, box-shadow .35s var(--ease), transform .35s var(--ease), opacity .7s var(--ease);
+}
+
+.steps.left .step { flex-direction: row-reverse; text-align: right; }
+
+.step-icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #fff; color: var(--green-900); border: 1px solid var(--line); flex-shrink: 0; transition: background .35s, color .35s, border-color .35s, transform .35s var(--ease); }
+
+.step::after { content: ''; position: absolute; top: 50%; width: 52px; border-top: 2px dashed var(--line); transition: border-color .35s; }
+
+.step::before { content: ''; position: absolute; top: 50%; width: 8px; height: 8px; margin-top: -3px; border-radius: 50%; background: var(--line); transition: background .35s, box-shadow .35s; }
+
+.steps.left .step::after { left: 100%; }
+
+.steps.left .step::before { left: calc(100% + 52px); }
+
+.steps.right .step::after { right: 100%; }
+
+.steps.right .step::before { right: calc(100% + 52px); }
+
+.step.is-done .step-icon { background: var(--lime-50); border-color: #e3eab0; color: var(--green-700); }
+
+.step.is-active { background: var(--green-900); color: #fff; border-color: var(--green-900); box-shadow: 0 16px 34px rgba(18,43,39,.25); transform: scale(1.04); }
+
+.step.is-active .step-icon { background: var(--lime); color: var(--green-900); border-color: var(--lime); transform: rotate(-8deg); }
+
+.step.is-active::after { border-color: var(--lime); }
+
+.step.is-active::before { background: var(--lime); box-shadow: 0 0 0 5px rgba(198,214,46,.3); }
+
+.phones-wrap { position: relative; width: 300px; display: grid; place-items: center; }
+
+.phones-wrap::before { content: ''; position: absolute; width: 270px; height: 270px; border-radius: 50%; background: radial-gradient(circle, rgba(198,214,46,.45), rgba(198,214,46,.08) 60%, transparent 72%); }
+
+.phones-ring { position: absolute; width: 320px; height: 320px; border-radius: 50%; border: 1.5px dashed rgba(18,43,39,.18); animation: spin 40s linear infinite; }
+
+.phones { position: relative; width: 100%; mix-blend-mode: multiply; animation: floatY 5s ease-in-out infinite; }
+
+.pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 96px; align-items: stretch; }
+
+.price-card {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; border-radius: 28px; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .3s, opacity .7s var(--ease);
+}
+
+.price-card:not(.dark)::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(198,214,46,.22), transparent 65%);
+}
+
+.price-card:hover { transform: translateY(-8px); box-shadow: 0 28px 60px rgba(18,43,39,.16); }
+
+.price-card:not(.dark):hover { border-color: rgba(198,214,46,.8); }
+
+.price-card:not(.dark):hover::after { opacity: 1; }
+
+.price-inner { position: relative; display: flex; flex-direction: column; height: 100%; padding: 34px; border-radius: 26px; }
+
+.price-card.intro { padding: 34px; justify-content: center; background: linear-gradient(160deg, var(--lime-50), #eef1e2); border-color: #e9efbf; }
+
+.intro-deco { position: absolute; z-index: -1; right: -70px; bottom: -70px; width: 220px; height: 220px; border-radius: 50%; border: 34px solid rgba(198,214,46,.25); transition: transform .6s var(--ease); }
+
+.intro-deco::after { content: ''; position: absolute; inset: 40px; border-radius: 50%; border: 2px dashed rgba(18,43,39,.15); }
+
+.price-card.intro:hover .intro-deco { transform: scale(1.1) rotate(20deg); }
+
+.price-card.intro h3 { font-size: 30px; font-weight: 700; line-height: 1.1; }
+
+.price-card.intro p { color: var(--ink-2); margin: 14px 0 30px; max-width: 280px; }
+
+.price-card.intro .btn { align-self: flex-start; }
+
+.price-card.dark { padding: 2px; border: 0; background: rgba(198,214,46,.15); box-shadow: 0 30px 70px rgba(18,43,39,.3); }
+
+.price-card.dark::before {
+  content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; width: 200%; aspect-ratio: 1; translate: -50% -50%;
+  background: conic-gradient(from 0deg, transparent 0 62%, var(--lime) 76%, transparent 88%); animation: spin 5s linear infinite;
+}
+
+.price-card.dark .price-inner { background: linear-gradient(160deg, var(--green-800), var(--green-950)); color: #fff; }
+
+.price-card.dark .price-inner::after { content: ''; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(closest-side, rgba(198,214,46,.22), transparent); pointer-events: none; }
+
+.price-head { display: flex; align-items: center; gap: 12px; font-family: var(--font-head); font-size: 20px; margin-bottom: 24px; }
+
+.price-icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--green-900); color: var(--lime); transition: transform .4s var(--ease); }
+
+.price-card:hover .price-icon { transform: rotate(-8deg) scale(1.06); }
+
+.dark .price-icon { background: rgba(198,214,46,.15); }
+
+.price-inner > small { font-size: 14px; color: var(--muted); }
+
+.dark .price-inner > small { color: rgba(255,255,255,.6); }
+
+.price { font-family: var(--font-head); font-size: 56px; font-weight: 700; letter-spacing: -.03em; line-height: 1.05; margin: 4px 0 22px; }
+
+.dark .price { color: var(--lime); }
+
+.price-card ul { display: grid; gap: 12px; padding-top: 20px; border-top: 1px dashed var(--line); }
+
+.dark ul { border-color: rgba(255,255,255,.15); }
+
+.price-card li { display: flex; align-items: center; gap: 10px; font-size: 14.5px; }
+
+.price-card li .icon { width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: var(--lime-50); color: var(--green-700); }
+
+.dark li .icon { background: rgba(198,214,46,.18); color: var(--lime); }
+
+@media (max-width: 1080px) {
+  .how-grid { gap: 40px; }
+  .phones-wrap { width: 250px; }
+  .phones-ring { width: 270px; height: 270px; }
+  .phones-wrap::before { width: 230px; height: 230px; }
+  .step { padding: 12px 14px; font-size: 15px; }
+  .steps.left .step::after, .steps.right .step::after { width: 32px; }
+  .steps.left .step::before { left: calc(100% + 32px); }
+  .steps.right .step::before { right: calc(100% + 32px); }
+  .pricing { gap: 18px; }
+  .price-inner, .price-card.intro { padding: 28px; }
+  .price { font-size: 48px; }
+  .price-card.intro h3 { font-size: 26px; }
+}
+
+@media (max-width: 960px) {
+  .how-grid { grid-template-columns: 1fr 1fr; gap: 24px 32px; }
+  .step::after, .step::before { display: none; }
+  .steps.left .step { flex-direction: row; text-align: left; }
+  .phones-wrap { grid-column: 1 / -1; grid-row: 1; margin: 0 auto; }
+  .pricing { grid-template-columns: 1fr 1fr; }
+  .price-card.intro { grid-column: 1 / -1; }
+}
+
+@media (max-width: 760px) {
+  .how-grid { grid-template-columns: 1fr; gap: 12px; }
+  .steps { gap: 12px; }
+  .phones-wrap { margin-bottom: 16px; }
+  .phones-ring { width: 260px; height: 260px; }
+  .phones-wrap::before { width: 220px; height: 220px; }
+  .price { font-size: 46px; }
+  .price-inner, .price-card.intro { padding: 26px; }
+  .phones-wrap { width: 230px; }
+  .pricing { grid-template-columns: 1fr; margin-top: 56px; }
+}

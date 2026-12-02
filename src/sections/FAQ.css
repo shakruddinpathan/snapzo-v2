@@ -1,0 +1,40 @@
+/* FAQ — styles for FAQ.jsx */
+
+.faq-inner { max-width: 880px; }
+
+.faq-head { display: flex; align-items: center; justify-content: center; position: relative; margin-bottom: 40px; }
+
+.faq-head .section-title { margin: 0; }
+
+.faq-head a { position: absolute; right: 0; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; color: var(--green-700); padding: 8px 14px; border-radius: 999px; transition: background .2s; }
+
+.faq-head a:hover { background: var(--lime-50); }
+
+.faq-list { display: grid; gap: 12px; }
+
+.faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .3s, box-shadow .3s, opacity .7s var(--ease), transform .7s var(--ease); }
+
+.faq-item:hover { box-shadow: var(--shadow-sm); }
+
+.faq-item.open { border-color: var(--green-900); box-shadow: var(--shadow-md); }
+
+.faq-item button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 26px; font-family: var(--font-head); font-size: 18px; font-weight: 500; text-align: left; }
+
+.faq-toggle { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); flex-shrink: 0; transition: transform .3s var(--ease), background .3s; }
+
+.faq-item.open .faq-toggle { transform: rotate(45deg); background: var(--lime); }
+
+.faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--ease); }
+
+.faq-answer > div { overflow: hidden; }
+
+.faq-item.open .faq-answer { grid-template-rows: 1fr; }
+
+.faq-answer p { padding: 0 26px 24px; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .faq-head { flex-direction: column; gap: 8px; }
+  .faq-head a { position: static; }
+  .faq-item button { font-size: 16px; padding: 18px 20px; }
+  .faq-answer p { padding: 0 20px 20px; }
+}

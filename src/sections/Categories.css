@@ -1,0 +1,105 @@
+/* Categories — styles for Categories.jsx */
+
+.title-wrap { text-align: center; margin-bottom: 48px; }
+
+.pill-title {
+  display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-head); font-size: 15px; font-weight: 600;
+  letter-spacing: .22em; color: var(--lime); background: var(--green-900); padding: 14px 30px; border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(18,43,39,.25);
+}
+
+.pill-title::before, .pill-title::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--lime); }
+
+.categories { background: var(--bg); position: relative; overflow: hidden; }
+
+.categories::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(18,43,39,.07) 1px, transparent 1.5px); background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 65%); mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 65%);
+}
+
+.categories .container { position: relative; }
+
+.categories .title-wrap { display: flex; align-items: center; justify-content: center; gap: 20px; margin-bottom: 56px; }
+
+.categories .title-wrap::before, .categories .title-wrap::after { content: ''; flex: 0 1 140px; height: 1px; background: linear-gradient(90deg, transparent, rgba(18,43,39,.3)); }
+
+.categories .title-wrap::after { transform: scaleX(-1); }
+
+.cat-grid { --cols: 5; --gap: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+
+.cat-grid > .cat-item { width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); }
+
+.cat-item {
+  --tint: #f3f5ef;
+  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start;
+  min-height: 228px; padding: 22px 22px 20px; border-radius: 24px; background: var(--tint);
+  border: 1px solid rgba(18,43,39,.06);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .3s, opacity .7s var(--ease);
+}
+
+.cat-item::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.9), transparent 60%);
+}
+
+.cat-item::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; z-index: 1;
+  background: var(--lime); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease);
+}
+
+.cat-item:hover { transform: translateY(-8px); box-shadow: 0 22px 44px rgba(18,43,39,.14); border-color: rgba(18,43,39,.1); }
+
+.cat-item:hover::before { opacity: 1; }
+
+.cat-item:hover::after { transform: scaleX(1); }
+
+.cat-icon-wrap {
+  width: 76px; height: 76px; border-radius: 22px; display: grid; place-items: center; background: #fff;
+  box-shadow: 0 8px 20px rgba(18,43,39,.08); margin-bottom: auto; transition: transform .4s var(--ease);
+}
+
+.cat-item:hover .cat-icon-wrap { transform: rotate(-6deg) scale(1.08); }
+
+.cat-icon { width: 68px; height: 64px; object-fit: contain; mix-blend-mode: multiply; }
+
+.cat-item strong { font-family: var(--font-head); font-size: 20px; font-weight: 600; letter-spacing: -.01em; margin-top: 26px; color: var(--ink); }
+
+.cat-item small { display: flex; flex-direction: column; margin-top: 4px; line-height: 1.35; }
+
+.cat-item small span { font-size: 12px; color: var(--muted); }
+
+.cat-item small b { font-size: 14px; font-weight: 600; color: var(--green-700); }
+
+.cat-go {
+  position: absolute; right: 18px; top: 18px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: #fff; color: var(--green-900); box-shadow: 0 6px 16px rgba(18,43,39,.1);
+  transform: rotate(-45deg); transition: transform .35s var(--ease), background .3s, color .3s;
+}
+
+.cat-item:hover .cat-go { transform: rotate(0deg) scale(1.05); background: var(--green-900); color: var(--lime); }
+
+@media (max-width: 1080px) {
+  .cat-item { min-height: 210px; }
+}
+
+@media (max-width: 960px) {
+  .cat-grid { --cols: 4; }
+}
+
+@media (max-width: 760px) {
+  .pill-title { font-size: 13px; letter-spacing: .14em; padding: 12px 20px; }
+  .cat-grid { --cols: 2; --gap: 12px; }
+  .cat-item { min-height: 184px; padding: 16px 16px 14px; border-radius: 20px; }
+  .cat-icon-wrap { width: 60px; height: 60px; border-radius: 18px; }
+  .cat-icon { width: 54px; height: 50px; }
+  .cat-item strong { font-size: 17px; margin-top: 18px; }
+  .cat-go { width: 34px; height: 34px; right: 12px; top: 14px; }
+  .categories .title-wrap::before, .categories .title-wrap::after { display: none; }
+}
+
+@media (max-width: 380px) {
+  .pill-title { font-size: 11.5px; letter-spacing: .1em; padding: 11px 16px; gap: 8px; white-space: nowrap; }
+  .cat-item { padding: 14px 12px 12px; }
+  .cat-item strong { font-size: 16px; }
+}
