@@ -35,6 +35,22 @@ const slug = heroSlides[0].slug
 const preload = `<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/images/hero/${slug}-440.avif 440w, /images/hero/${slug}-880.avif 880w" imagesizes="(max-width: 760px) 280px, 440px">`
 html = html.replace('</title>', () => `</title>\n    ${preload}`)
 
+// 4. Link previews need absolute URLs: WhatsApp, Facebook, LinkedIn & co. ignore a relative og:image.
+//    SITE_URL can be set by hand (e.g. a custom domain); on Vercel the production domain is
+//    provided automatically as VERCEL_PROJECT_PRODUCTION_URL.
+const host = process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL
+if (host) {
+  const origin = (host.startsWith('http') ? host : `https://${host}`).replace(/\/$/, '')
+  // every og:/twitter: image tag whose content is a site path
+  html = html.replace(/(<meta (?:property|name)="(?:og:image(?::secure_url)?|twitter:image)" content=")\//g, `$1${origin}/`)
+  // canonical URL, og:url and structured data (Google uses the logo for the brand)
+  const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'Snapzo', url: `${origin}/`, logo: `${origin}/icon-512.png` })
+  html = html.replace('<meta property="og:type"', () =>
+    `<link rel="canonical" href="${origin}/" />\n    <meta property="og:url" content="${origin}/" />\n    <script type="application/ld+json">${jsonLd}</script>\n    <meta property="og:type"`)
+} else {
+  console.warn('! SITE_URL not set: link-preview image URLs stay relative (fine locally; set SITE_URL when hosting outside Vercel)')
+}
+
 await writeFile('dist/index.html', html)
 await rm(SSR_DIR, { recursive: true, force: true })
 

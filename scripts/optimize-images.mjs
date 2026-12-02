@@ -54,12 +54,41 @@ await webp("leaf.jpg", { width: 100 }).toFile(`${OUT}/leaf.webp`);
 await webp("logo.jpg", { height: 84 }, 90).toFile(`${OUT}/logo.webp`);
 console.log("✓ story, video, phones, avatar, leaf, logo");
 
-// Favicons: the logo centred on the brand green.
-const icon = async (size) => {
-  const logo = await sharp(`${SRC}/logo.jpg`).resize({ width: Math.round(size * 0.86) }).toBuffer();
-  return sharp({ create: { width: size, height: size, channels: 3, background: "#122b27" } })
+// Favicons, app icons and link-preview images: all the same design, the logo centred on the
+// brand green, so every place the site appears (browser tab, Google results, home screen,
+// WhatsApp / Facebook / LinkedIn / X / Telegram / Slack previews) shows the same picture.
+const GREEN = "#122b27";
+const tile = async (width, height = width, logoShare = 0.86) => {
+  const logo = await sharp(`${SRC}/logo.jpg`).resize({ width: Math.round(Math.min(width, height / 0.42) * logoShare) }).toBuffer();
+  return sharp({ create: { width, height, channels: 3, background: GREEN } })
     .composite([{ input: logo, gravity: "centre" }]).png().toBuffer();
 };
-await writeFile("public/favicon.png", await icon(64));
-await writeFile("public/apple-touch-icon.png", await icon(180));
-console.log("✓ favicons");
+// Palette PNGs stay small (WhatsApp ignores preview images above ~300 KB).
+const small = async (buffer) => sharp(buffer).png({ palette: true, quality: 90, effort: 10 }).toBuffer();
+
+// favicon.ico: some apps and crawlers ask for /favicon.ico directly. An .ico file is a short
+// header followed by PNG images (16, 32 and 48 px).
+const ico = (pngs) => {
+  const header = Buffer.alloc(6 + 16 * pngs.length);
+  header.writeUInt16LE(1, 2); // type: icon
+  header.writeUInt16LE(pngs.length, 4);
+  let offset = header.length;
+  pngs.forEach(({ size, data }, i) => {
+    const e = 6 + 16 * i;
+    header.writeUInt8(size, e); header.writeUInt8(size, e + 1); // width, height
+    header.writeUInt16LE(1, e + 4); header.writeUInt16LE(32, e + 6); // colour planes, bits per pixel
+    header.writeUInt32LE(data.length, e + 8); header.writeUInt32LE(offset, e + 12);
+    offset += data.length;
+  });
+  return Buffer.concat([header, ...pngs.map((p) => p.data)]);
+};
+const icoSizes = await Promise.all([16, 32, 48].map(async (size) => ({ size, data: await tile(size) })));
+await writeFile("public/favicon.ico", ico(icoSizes));
+
+await writeFile("public/favicon-48.png", await tile(48)); // Google search results use multiples of 48 px
+await writeFile("public/apple-touch-icon.png", await tile(180)); // iPhone / iMessage
+await writeFile("public/icon-192.png", await tile(192)); // Android home screen (site.webmanifest)
+await writeFile("public/icon-512.png", await small(await tile(512)));
+await writeFile("public/og-image.png", await small(await tile(1200, 630, 0.62))); // Facebook, LinkedIn, X, WhatsApp, Telegram…
+await writeFile("public/og-image-square.png", await small(await tile(600))); // platforms that prefer a square
+console.log("✓ favicons, app icons, link-preview images");

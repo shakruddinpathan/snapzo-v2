@@ -42,6 +42,13 @@ Or from the terminal: `npx vercel` (preview) and `npx vercel --prod` (production
 
 Before going live, set the real booking, login and app-store URLs in `src/config.js`.
 
+**Link previews (WhatsApp, Facebook, Instagram, LinkedIn, X, Telegram, Slack, iMessage).** They all
+show `public/og-image.png` (the favicon design). These apps need full `https://` image URLs, which
+`scripts/prerender.mjs` writes at build time from Vercel's production domain. On a custom domain, add
+the environment variable `SITE_URL=https://your-domain.com` in Vercel (Settings → Environment
+Variables) and redeploy. Apps cache previews: when testing a link that was shared before, append
+`?v=2`. Check a preview before sharing at [opengraph.xyz](https://www.opengraph.xyz).
+
 ---
 
 ## Folder structure
@@ -56,7 +63,9 @@ snapzo-v2/
 │   │   ├── hero/              slider photos, AVIF + WebP, 440 and 880 px wide
 │   │   ├── shots/  categories/  story/
 │   │   └── logo, avatar, phones, video poster, leaf
-│   ├── favicon.png, apple-touch-icon.png, robots.txt
+│   ├── favicon.ico, favicon-48.png, apple-touch-icon.png, icon-192/512.png, site.webmanifest
+│   ├── og-image.png (1200×630), og-image-square.png (600×600)   link-preview images
+│   └── robots.txt
 ├── scripts/
 │   ├── optimize-images.mjs    source-images/ → resized WebP/AVIF in public/images/
 │   └── prerender.mjs          build step: pre-renders HTML, inlines CSS, preloads the hero photo
@@ -117,7 +126,7 @@ in `content.js` (with a `slug`) and a matching `source-images/hero-<slug>.jpg`.
 | **Self-hosted fonts** (Fontsource) | No request to Google Fonts; Latin subset only. The two decorative fonts load after the page has loaded. |
 | **Lazy loading + `width`/`height`** | Photos below the fold load when scrolled near; reserved space means no layout shift (CLS 0). |
 | **Long cache headers** (`vercel.json`) | Hashed files in `/assets` are cached for a year, photos for a week. |
-| **Meta description, Open Graph, `robots.txt`** | SEO and link previews. |
+| **Meta description, Open Graph / X tags, canonical URL, JSON-LD logo, `robots.txt`** | SEO, and the same favicon-style preview image wherever the link is shared. |
 
 ## Accessibility
 
